@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Surprise 🎁</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial;
+  text-align:center;
+  background: linear-gradient(45deg,#ff758c,#ff7eb3);
+  color:white;
+  overflow:hidden;
+}
+
+button{
+  padding:14px 28px;
+  font-size:20px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  background:#ff2e63;
+  color:white;
+}
+
+img{
+  width:170px;
+  height:170px;
+  border-radius:50%;
+  object-fit:cover;
+  margin:15px;
+  border:4px solid white;
+}
+
+.kiss{width:120px;border:none;}
+.hidden{display:none;}
+
+.heart{
+  position:absolute;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);}
+  100%{transform:translateY(-800px);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+  <h1 style="margin-top:120px;">A Special Surprise For You 🎁</h1>
+  <button onclick="openSurprise()">Open Your Surprise 💝</button>
+</div>
+
+<!-- MAIN -->
+<div id="main" class="hidden">
+
+  <h1>Nimmo ❤️</h1>
+
+  <!-- ONLY HER PHOTO -->
+  <img src="nimmo.jpg">
+
+  <br>
+  <img class="kiss" src="https://media.tenor.com/7qWS2qQx0OAAAAAC/love-kiss.gif">
+
+  <h2>Nimmo, will you be mine forever? 💍</h2>
+
+  <button onclick="love()">YES 💖</button>
+  <button id="no" onmouseover="run()">NO 😜</button>
+
+</div>
+
+<script>
+function openSurprise(){
+  document.getElementById("intro").style.display="none";
+  document.getElementById("main").style.display="block";
+}
+
+function love(){
+  document.body.innerHTML =
+  "<h1 style='margin-top:120px'>Nimmo 😍<br>I Love You Forever ❤️💋</h1>";
+}
+
+function run(){
+  let b=document.getElementById("no");
+  b.style.position="absolute";
+  b.style.left=Math.random()*90+"%";
+  b.style.top=Math.random()*90+"%";
+}
+
+/* hearts */
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.innerHTML="❤️";
+  h.className="heart";
+  h.style.left=Math.random()*100+"%";
+  h.style.fontSize=(20+Math.random()*30)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+},400);
+</script>
+
+</body>
+</html>
